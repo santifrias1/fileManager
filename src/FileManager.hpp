@@ -16,11 +16,11 @@ public:
     std::filesystem::path getCurrentPath() const;
 
     void listarArchivos();
-    void crearArchivo(const std::string& nombre);
-    void eliminarArchivo(const std::string& nombre);
+    bool crearArchivo(const std::string& nombre);
+    bool eliminarArchivo(const std::string& nombre);
     void cambiarDirectorio(const std::string& ruta);
-    void crearCarpeta(const std::string& nombre);
-    void renombrar(const std::string& viejoNombre, const std::string& nuevoNombre);
+    bool crearCarpeta(const std::string& nombre);
+    bool renombrar(const std::string& viejoNombre, const std::string& nuevoNombre);
     void copiarArchivo(const std::string& origen, const std::string& destino);
     void moverArchivo(const std::string& origen, const std::string& destino);
     void mostrarTamanio(const std::string& nombre);

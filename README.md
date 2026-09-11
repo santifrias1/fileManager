@@ -6,7 +6,7 @@ The project started as a simple C++ filesystem exercise and has gradually evolve
 
 ## Current Version
 
-**v0.6.6**
+**v0.7.0**
 
 ## Features
 
@@ -19,6 +19,15 @@ The project started as a simple C++ filesystem exercise and has gradually evolve
 - File size display
 - Colored terminal interface
 - Scrollable file list
+- Create files from the TUI
+- Create directories from the TUI
+- Rename files and directories
+- Delete files and empty directories
+- Prevent deletion of non-empty directories
+- Prevent duplicate file and directory names
+- Operation confirmation dialogs
+- Cancel operations with `ESC`
+- Filesystem error handling
 - C++17 filesystem support
 - CMake build system
 
@@ -28,6 +37,10 @@ The project started as a simple C++ filesystem exercise and has gradually evolve
 |---|---|
 | `UP` / `DOWN` | Select an item |
 | `ENTER` | Open directory |
+| `N` | Create a new file |
+| `D` | Create a new directory |
+| `R` | Rename selected item |
+| `DELETE` | Delete selected item |
 | `BACKSPACE` | Go to parent directory |
 | `Q` | Quit |
 
@@ -76,6 +89,11 @@ Run the file manager:
 
 ```text
 MiniFileManager/
+├── scripts/
+│   ├── install_arch.sh
+│   ├── install_debian.sh
+│   └── install_windows.ps1
+│
 ├── src/
 │   ├── main.cpp
 │   ├── FileManager.cpp
@@ -83,8 +101,8 @@ MiniFileManager/
 │   ├── UI.cpp
 │   └── UI.hpp
 │
-├── CMakeLists.txt
 ├── .gitignore
+├── CMakeLists.txt
 ├── LICENSE
 └── README.md
 ```
@@ -93,24 +111,23 @@ MiniFileManager/
 
 The project is currently under active development.
 Version 0.6.0 introduced the ncurses terminal user interface.
-
-Since then, the interface has been improved with colors, item information, and a scrollable file list.
+Version 0.6.5 improved the interface with colors, item information, and better terminal compatibility.
+Version 0.6.6 introduced a scrollable file list for directories containing many entries.
+Version 0.7.0 introduced interactive file operations directly from the terminal user interface, including creating, renaming, and deleting files and directories.
+The project will continue to evolve with more advanced file management features and improved cross-platform support.
 
 ## Roadmap
 
-- Create files from the TUI
-- Create directories from the TUI
-- Rename files and directories
-- Delete files and directories
-- Copy files
-- Move files
+- Copy files and directories
+- Move files and directories
 - File search
 - Improved navigation
 - Multiple panels
+- File information and metadata
 - Windows support improvements
+- Additional filesystem operations
 
 ## License
 
 This project is licensed under the MIT License.
-
 See the LICENSE file for more information.

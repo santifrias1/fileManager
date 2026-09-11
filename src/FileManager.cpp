@@ -35,22 +35,57 @@ void FileManager::listarArchivos()
     }
 }
 
-void FileManager::crearArchivo(const std::string& nombre)
+bool FileManager::crearArchivo(const std::string& nombre)
 {
-    std::ofstream archivo(currentPath / nombre);
+    fs::path ruta = currentPath / nombre;
 
-    if(archivo)
-        std::cout << "Archivo creado: " << nombre << "\n";
-    else
-        std::cout << "Error al crear el archivo.\n";
+    // No sobrescribir un archivo existente.
+    if (fs::exists(ruta))
+    {
+        std::cout
+            << "Ya existe un archivo o directorio con ese nombre.\n";
+
+        return false;
+    }
+
+    std::ofstream archivo(ruta);
+
+    if (archivo)
+    {
+        std::cout
+            << "Archivo creado: "
+            << nombre
+            << "\n";
+
+        return true;
+    }
+
+    std::cout
+        << "Error al crear el archivo.\n";
+
+    return false;
 }
 
-void FileManager::eliminarArchivo(const std::string& nombre)
+bool FileManager::eliminarArchivo(const std::string& nombre)
 {
-    if(fs::remove(currentPath / nombre))
-        std::cout << "Archivo eliminado: " << nombre << "\n";
-    else
-        std::cout << "No se pudo eliminar el archivo. Verifique si es un archivo existente.\n";
+    try
+    {
+        fs::path ruta = currentPath / nombre;
+
+        if (fs::remove(ruta))
+        {
+            std::cout << "Elemento eliminado: " << nombre << "\n";
+            return true;
+        }
+
+        std::cout << "No se pudo eliminar el elemento.\n";
+        return false;
+    }
+    catch (const fs::filesystem_error& e)
+    {
+        std::cout << "Error al eliminar: " << e.what() << "\n";
+        return false;
+    }
 }
 
 void FileManager::cambiarDirectorio(const std::string& ruta)
@@ -91,30 +126,48 @@ void FileManager::cambiarDirectorio(const std::string& ruta)
     }
 }
 
-void FileManager::crearCarpeta(const std::string& nombre)
+bool FileManager::crearCarpeta(const std::string& nombre)
 {
-    if(fs::create_directory(currentPath / nombre))
+    if (fs::create_directory(currentPath / nombre))
     {
-        std::cout << "Carpeta creada correctamente!\n";
+        std::cout
+            << "Carpeta creada correctamente!\n";
+
+        return true;
     }
-    else
-    {
-        std::cout << "No se pudo crear la carpeta.\n";
-    }
+
+    std::cout
+        << "No se pudo crear la carpeta.\n";
+
+    return false;
 }
 
-void FileManager::renombrar(const std::string& viejoNombre, const std::string& nuevoNombre)
+bool FileManager::renombrar(
+    const std::string& viejoNombre,
+    const std::string& nuevoNombre
+)
 {
     try
     {
-        fs::rename(currentPath / viejoNombre, currentPath / nuevoNombre);
-        std::cout << "Renombrado correctamente!\n";
+        fs::rename(
+            currentPath / viejoNombre,
+            currentPath / nuevoNombre
+        );
+
+        std::cout
+            << "Renombrado correctamente!\n";
+
+        return true;
     }
-    catch(const fs::filesystem_error& e)
+    catch (const fs::filesystem_error& e)
     {
-        std::cout << "Error: " << e.what() << '\n';
+        std::cout
+            << "Error: "
+            << e.what()
+            << '\n';
+
+        return false;
     }
-    
 }
 
 void FileManager::copiarArchivo(const std::string& origen, const std::string& destino)
